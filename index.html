@@ -14,7 +14,7 @@ select,button{padding:12px;border-radius:10px;border:1px solid #ddd;font-size:15
 button{background:#ad1457;color:white;cursor:pointer;width:100%;border:0}
 #profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:20px}
 .card{background:white;border-radius:18px;padding:18px;box-shadow:0 4px 18px #0001}
-.avatar{background:#fce4ec;border-radius:12px;text-align:center;font-size:80px;padding:30px}
+.avatar{background:#fce4ec;border-radius:12px;width:100%;height:230px;object-fit:contain}
 small{color:#80576b}
 dialog{border:0;border-radius:18px;padding:25px;max-width:90%;width:350px}
 footer{text-align:center;padding:25px;background:#302332;color:white}
@@ -28,7 +28,7 @@ footer{text-align:center;padding:25px;background:#302332;color:white}
 <main>
 <h2>Discover Companions</h2>
 <p>18+ | Platonic companionship | Public meetings</p>
-<p>Demo only. All profiles are fictional. No real bookings or payments.</p>
+<p>Demo only. All profiles and illustrations are fictional. No real bookings or payments.</p>
 <select id="state" onchange="render()">
 <option value="All">All Locations</option>
 <option>Telangana</option>
@@ -64,13 +64,35 @@ const people=[
 ["Harika",24,"Tirupati","Andhra Pradesh",550],
 ["Keerthi",26,"Kurnool","Andhra Pradesh",500]
 ];
+
+const colors=["#f8bbd0","#d1c4e9","#bbdefb","#b2dfdb","#ffe0b2","#ffcdd2","#c8e6c9","#fff9c4","#d7ccc8","#f0b8df"];
+
+function portrait(i){
+const hair=["#30201b","#201b24","#42291e"][i%3];
+const skin=["#d9a47c","#bd855f","#e4b28e"][i%3];
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+<rect width="240" height="240" rx="15" fill="${colors[i]}"/>
+<ellipse cx="120" cy="115" rx="${65+i%4*3}" ry="83" fill="${hair}"/>
+<path d="M35 240 Q40 170 120 170 Q200 170 205 240" fill="${colors[(i+4)%10]}"/>
+<rect x="105" y="145" width="30" height="40" rx="10" fill="${skin}"/>
+<ellipse cx="120" cy="110" rx="47" ry="59" fill="${skin}"/>
+<path d="M73 100 Q60 30 120 40 Q185 35 167 95 Q125 50 73 100" fill="${hair}"/>
+<ellipse cx="102" cy="108" rx="4" ry="5" fill="#302332"/>
+<ellipse cx="138" cy="108" rx="4" ry="5" fill="#302332"/>
+<path d="M108 137 Q120 148 132 137" fill="none" stroke="#a64c57" stroke-width="3" stroke-linecap="round"/>
+<circle cx="73" cy="137" r="5" fill="#e8b923"/>
+<circle cx="167" cy="137" r="5" fill="#e8b923"/>
+</svg>`;
+return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+
 let rate=0;
 function render(){
 const selected=document.getElementById("state").value;
 document.getElementById("profiles").innerHTML=people.map((p,i)=>{
 if(selected!=="All" && p[3]!==selected)return "";
 return `<div class="card">
-<div class="avatar">👩</div>
+<img class="avatar" src="${portrait(i)}" alt="Fictional illustrated profile of ${p[0]}">
 <small>FICTIONAL DEMO PROFILE</small>
 <h2>${p[0]}</h2>
 <p>Age: ${p[1]}</p>
